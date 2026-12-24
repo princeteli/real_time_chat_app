@@ -10,6 +10,7 @@ import { clerkMiddleware } from "@clerk/express";
 
 // Database connection
 import { connectDB } from "./lib/db.js";
+import job from "./lib/cron.js";
 
 // app initialization
 const app = express();
@@ -51,4 +52,6 @@ app.listen(PORT, () => {
   console.log(
     `Server is running on port ${PORT} and located at http://localhost:${PORT}`,
   );
+
+  if (process.env.NODE_ENV === "production") job.start();
 });
