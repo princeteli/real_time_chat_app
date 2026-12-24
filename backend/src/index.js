@@ -3,7 +3,7 @@ import express from "express";
 import cors from "cors";
 import "dotenv/config";
 
-// Clerk medware
+// import Clerk middleware
 import { clerkMiddleware } from "@clerk/express";
 
 // Database connection
@@ -17,7 +17,7 @@ const PORT = process.env.PORT || 3000;
 const FRONTEND_URL = process.env.FRONTEND_URL;
 
 
-// Middleware
+// Middleware calls
 app.use(express.json());
 app.use(
   cors({
