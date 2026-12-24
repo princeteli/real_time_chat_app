@@ -4,6 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "build":"rm -rf dist && cp -Rsrc dist",
     "dev": "nodemon src/index.js"
   },
   "keywords": [],
