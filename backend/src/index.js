@@ -1,14 +1,18 @@
+// import dependencies
 import express from "express";
 import cors from "cors";
 import "dotenv/config";
 
+// Clerk medware
 import { clerkMiddleware } from "@clerk/express";
 
+// Database connection
 import { connectDB } from "./lib/db.js";
 
+// app initialization
 const app = express();
 
-// e
+// process.env.NODE_ENV = "development";
 const PORT = process.env.PORT || 3000;
 const FRONTEND_URL = process.env.FRONTEND_URL;
 
@@ -25,6 +29,8 @@ app.use(clerkMiddleware());
 
 
 
+
+// server listening
 app.listen(PORT, () => {
   connectDB();
   console.log(
