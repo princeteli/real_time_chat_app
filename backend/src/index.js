@@ -13,6 +13,7 @@ import { connectDB } from "./lib/db.js";
 import job from "./lib/cron.js";
 import clerkWebhook from "./webhooks/clerk.webhook.js"
 import authRoutes  from "./routes/auth.routes.js";
+import messageRoutes  from "./routes/message.routes.js";
 
 // app initialization
 const app = express();
@@ -44,6 +45,7 @@ app.get("/health", (req, res) => {
 
 
 app.use("/api/auth",authRoutes)
+app.use("/api/messages",messageRoutes)
 
 // if the public directory exists, serve the static files
 // this is for the production build
