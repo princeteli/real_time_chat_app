@@ -14,9 +14,10 @@ import job from "./lib/cron.js";
 import clerkWebhook from "./webhooks/clerk.webhook.js"
 import authRoutes  from "./routes/auth.routes.js";
 import messageRoutes  from "./routes/message.routes.js";
+import { server , app} from "./lib/socket.js";
 
 // app initialization
-const app = express();
+
 
 // process.env.NODE_ENV = "development";
 const PORT = process.env.PORT || 3000;
@@ -58,7 +59,7 @@ if (fs.existsSync(publicDir)) {
 }
 
 // server listening
-app.listen(PORT, () => {
+server.listen(PORT, () => {
   connectDB();
   console.log(
     `Server is running on port ${PORT} and located at http://localhost:${PORT}`,
