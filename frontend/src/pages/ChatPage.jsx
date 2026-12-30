@@ -34,22 +34,29 @@ function ChatPage() {
   }, [getMessages, activeConversationId, subscribeToMessages, unsubscribeFromMessages]);
 
   return (
-    <div className="flex h-dvh flex-col overflow-hidden p-2 sm:p-3 md:p-8" style={frameStyle}>
-      <div className="mx-auto flex w-full max-w-6xl flex-1 overflow-hidden rounded-2xl border border-border bg-background text-foreground">
-        <ChatSidebar />
+    <div className="flex h-dvh w-full overflow-hidden bg-[#0c101d] text-white">
+      <ChatSidebar />
 
+      <div
+        className={`relative flex-1 flex-col overflow-hidden ${
+          !isLargeScreen && !activeConversationId ? "hidden lg:flex" : "flex"
+        }`}
+        style={frameStyle}
+      >
+        {/* Atmospheric scrim so wallpaper shines through while keeping text crisp */}
         <div
-          className={`flex-1 flex-col overflow-hidden ${
-            !isLargeScreen && !activeConversationId ? "hidden lg:flex" : "flex"
-          }`}
-        >
+          aria-hidden
+          className="pointer-events-none absolute inset-0 z-0 bg-linear-to-b from-[#0b0f1c]/70 via-[#0b0f1c]/35 to-[#0b0f1c]/80"
+        />
+
+        <div className="relative z-10 flex flex-1 flex-col overflow-hidden">
           <ChatHeader />
           <MessageList />
-
           {activeConversation ? <ChatComposer /> : null}
         </div>
       </div>
     </div>
   );
 }
+
 export default ChatPage;

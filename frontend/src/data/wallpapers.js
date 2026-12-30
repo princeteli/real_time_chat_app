@@ -1,9 +1,34 @@
 export const WALLPAPER_SECTIONS = [
+  { id: "anime", title: "Lofi & Anime" },
   { id: "desktop", title: "Desktop" },
   { id: "abstract", title: "Abstract" },
 ];
 
 export const WALLPAPERS = [
+  {
+    id: "lofi-dusk",
+    category: "anime",
+    label: "Lofi Dusk",
+    url: "/wallpapers/lofi-dusk.jpg",
+  },
+  {
+    id: "gojo-crimson",
+    category: "anime",
+    label: "Crimson",
+    url: "/auth-bg/gojo.png",
+  },
+  {
+    id: "hoodie-mono",
+    category: "anime",
+    label: "Monochrome",
+    url: "/auth-bg/hoodie.png",
+  },
+  {
+    id: "ronin-sunset",
+    category: "anime",
+    label: "Ronin",
+    url: "/auth-bg/samurai.png",
+  },
   {
     id: "sonoma-horizon",
     category: "desktop",

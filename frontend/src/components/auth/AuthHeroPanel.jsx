@@ -1,54 +1,93 @@
-import { APP_NAME } from "../AppLogo";
-import { AuthHeroPattern } from "./AuthHeroPattern";
+import { Zap, ShieldCheck, Sparkles, Image as ImageIcon } from "lucide-react";
+import { AUTH_BG_OPTIONS } from "../../pages/AuthPage";
 
-const heroPanelClassName = [
-  "relative flex min-h-[min(320px,42vh)] shrink-0 flex-col overflow-hidden",
-  "bg-[#E8E8ED] dark:bg-black",
-  "md:w-[44%] md:max-w-xl md:border-r md:border-black/10 dark:md:border-white/10",
-  "lg:w-[42%] lg:max-w-none",
-].join(" ");
+const FEATURES = [
+  {
+    icon: Zap,
+    title: "Instant Delivery",
+    desc: "Low-latency Socket.IO messaging with live typing & online presence.",
+  },
+  {
+    icon: ImageIcon,
+    title: "Rich Media",
+    desc: "Share images and videos seamlessly with fast cloud delivery.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Private & Secure",
+    desc: "Protected sessions powered by Clerk authentication.",
+  },
+];
 
-const heroImageClassName = [
-  "h-auto max-h-[min(44vh,380px)] w-[min(92%,19rem)]",
-  "animate-[auth-float-y_4.5s_ease-in-out_infinite]",
-  "object-contain object-center select-none motion-reduce:animate-none",
-  "sm:w-[min(88%,21rem)] md:max-h-[min(52vh,440px)] md:w-[min(90%,22rem)]",
-].join(" ");
-
-export function AuthHeroPanel() {
+const AuthHeroPanel = ({ activeBg, onSelectBg }) => {
   return (
-    <section className={heroPanelClassName}>
-      <AuthHeroPattern />
+    <section className="flex flex-col justify-center space-y-6 text-left">
+      <div className="inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-xs font-medium text-white/90 backdrop-blur-md">
+        <Sparkles className="size-3.5 text-sky-400" />
+        <span>Next-Gen Real-Time Chat</span>
+      </div>
 
-      <div className="relative z-1 flex flex-1 flex-col px-6 pb-6 pt-8 md:px-8 md:pb-8 md:pt-10">
-        <div className="text-center md:text-left">
-          <p className="mb-2.5 font-mono text-[10px] font-semibold uppercase tracking-[0.28em] text-zinc-500 dark:text-[#636366]">
-            Secure gateway
-          </p>
-          <h2 className="text-balance font-mono text-[1.15rem] font-semibold uppercase leading-snug tracking-[0.06em] text-zinc-900 dark:text-white sm:text-[1.25rem]">
-            Open {APP_NAME}
-          </h2>
-          <p className="mx-auto mt-2.5 max-w-[22rem] text-pretty font-mono text-[11px] font-medium leading-relaxed tracking-wide text-zinc-600 dark:text-[#98989D] md:mx-0 md:max-w-none">
-            Chats, photos, and reactions stay in sync—sign in on the right to continue.
-          </p>
-        </div>
-
-        <div className="flex flex-1 items-center justify-center py-6 md:py-4">
-          <img
-            src="/auth.png"
-            alt=""
-            width={640}
-            height={640}
-            className={heroImageClassName}
-            draggable={false}
-            decoding="async"
-          />
-        </div>
-
-        <p className="text-center font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-zinc-500 dark:text-[#636366] md:text-left">
-          End-to-end session · Encrypted in transit
+      <div className="space-y-3">
+        <h1 className="text-3xl font-bold tracking-tight text-white drop-shadow-sm sm:text-5xl sm:leading-[1.1]">
+          Connect in real time.{" "}
+          <span className="bg-linear-to-r from-rose-400 via-sky-300 to-amber-300 bg-clip-text text-transparent">
+            Your world, your vibe.
+          </span>
+        </h1>
+        <p className="max-w-xl text-sm leading-relaxed text-white/75 sm:text-base">
+          Jump into fast, distraction-free conversations with friends and teams. Sign in or create
+          your account in seconds.
         </p>
+      </div>
+
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+        {FEATURES.map(({ icon: Icon, title, desc }) => (
+          <div
+            key={title}
+            className="rounded-2xl border border-white/12 bg-black/35 p-3.5 backdrop-blur-xl transition-colors hover:border-white/25 hover:bg-black/45"
+          >
+            <Icon className="mb-2 size-4 text-sky-400" />
+            <h3 className="text-xs font-semibold text-white">{title}</h3>
+            <p className="mt-1 text-[11px] leading-relaxed text-white/65">{desc}</p>
+          </div>
+        ))}
+      </div>
+
+      {/* Background switcher strip */}
+      <div className="flex flex-wrap items-center gap-2 pt-1">
+        <span className="text-[11px] font-medium uppercase tracking-wider text-white/55">
+          Backdrop:
+        </span>
+        <div className="flex flex-wrap items-center gap-1.5 rounded-full border border-white/15 bg-black/40 p-1 backdrop-blur-md">
+          {AUTH_BG_OPTIONS.map((bg) => {
+            const isActive = activeBg === bg.id;
+            return (
+              <button
+                key={bg.id}
+                type="button"
+                onClick={() => onSelectBg(bg.id)}
+                className={[
+                  "flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium transition-all",
+                  isActive
+                    ? "bg-white text-zinc-950 shadow-sm"
+                    : "text-white/75 hover:bg-white/10 hover:text-white",
+                ].join(" ")}
+              >
+                {bg.src ? (
+                  <img
+                    src={bg.src}
+                    alt=""
+                    className="size-3.5 rounded-full object-cover ring-1 ring-black/20"
+                  />
+                ) : null}
+                <span>{bg.label}</span>
+              </button>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
-}
+};
+
+export default AuthHeroPanel;

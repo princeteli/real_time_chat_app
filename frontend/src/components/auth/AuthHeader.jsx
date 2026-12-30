@@ -1,28 +1,32 @@
 import { APP_NAME, AppLogo } from "../AppLogo";
-import {ThemePresetPicker}  from "../ThemePresetPicker";
-import {ThemeToggle}  from "../ThemeToggle";
-import  {WallpaperPicker}  from "../WallpaperPicker";
+import { ThemePresetPicker } from "../ThemePresetPicker";
+import { ThemeToggle } from "../ThemeToggle";
 
 function AuthHeader() {
   return (
-    <header className="sticky top-0 z-10 flex shrink-0 items-center gap-2 border-b border-black/10 bg-[#F6F6F6]/95 px-3 py-2 backdrop-blur-md dark:border-white/10 dark:bg-[#1C1C1E]/95">
-      <div className="flex flex-1 items-center gap-2.5 px-1">
-        <AppLogo size={30} className="rounded-[7px]" alt="" />
-
+    <header className="flex shrink-0 items-center justify-between gap-3 rounded-2xl border border-white/15 bg-black/35 px-4 py-2.5 backdrop-blur-xl shadow-lg">
+      <div className="flex items-center gap-3">
+        <AppLogo size={32} className="rounded-xl ring-1 ring-white/20" alt="" />
         <div>
-          <p className="truncate text-[15px] font-semibold leading-tight">{APP_NAME}</p>
-          <p className="truncate text-xs text-[#8E8E93] dark:text-[#98989D]">Private session</p>
+          <p className="truncate text-sm font-semibold tracking-tight text-white sm:text-[15px]">
+            {APP_NAME}
+          </p>
+          <p className="truncate text-[11px] text-white/65">
+            Real-time encrypted messaging
+          </p>
         </div>
       </div>
 
-      <div className="flex shrink-0 items-center gap-0.5">
-        <WallpaperPicker />
-
+      <div className="flex shrink-0 items-center gap-1.5">
+        <span className="hidden items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-500/15 px-2.5 py-1 text-[11px] font-medium text-emerald-300 sm:inline-flex">
+          <span className="size-1.5 rounded-full bg-emerald-400 animate-pulse" />
+          Live Sync
+        </span>
         <ThemePresetPicker />
-
         <ThemeToggle />
       </div>
     </header>
   );
 }
+
 export default AuthHeader;

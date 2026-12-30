@@ -1,79 +1,98 @@
+import { useState } from "react";
 import { useClerk } from "@clerk/react";
-import { Button } from "@heroui/react";
-import { ArrowRightIcon, ShieldCheckIcon, SparklesIcon } from "lucide-react";
-import { AppLogo } from "../AppLogo";
+import { ArrowRight, Lock, LogIn, UserPlus } from "lucide-react";
 import { AuthCardShell } from "./AuthCardShell";
 
-const AFTER_AUTH = "/";
+const AuthActionPanel = () => {
+  const [mode, setMode] = useState("login");
+  const { openSignIn, openSignUp } = useClerk();
 
-const logoTileClassName = [
-  "relative rounded-2xl bg-linear-to-b from-white to-[#f2f2f7] p-2",
-  "shadow-lg shadow-black/8 ring-1 ring-black/8",
-  "dark:from-[#2c2c2e] dark:to-[#1a1a1c] dark:shadow-black/50 dark:ring-white/12",
-].join(" ");
+  const isLogin = mode === "login";
 
-const continueButtonClassName = [
-  "group relative h-13 overflow-hidden rounded-2xl text-[15px] font-semibold",
-  "shadow-xl shadow-accent/45 dark:shadow-accent/35",
-  "after:pointer-events-none after:absolute after:inset-0 after:rounded-2xl",
-  "after:shadow-[inset_0_1px_0_rgba(255,255,255,0.25)]",
-  "dark:after:shadow-[inset_0_1px_0_rgba(255,255,255,0.15)]",
-].join(" ");
-
-export function AuthActionPanel() {
-  const clerk = useClerk();
+  const handleContinue = () => {
+    if (isLogin) {
+      openSignIn();
+    } else {
+      openSignUp();
+    }
+  };
 
   return (
-    <section className="relative flex flex-1 flex-col items-stretch justify-center overflow-hidden px-5 py-12 sm:px-10 md:px-14 md:py-10 lg:px-16">
-      <AuthCardShell>
-        <div className="mb-8 flex flex-col items-center text-center">
-          <div className="relative mb-5">
-            <div
-              aria-hidden
-              className="absolute -inset-3.5 rounded-[20px] bg-linear-to-br from-accent/22 via-accent/8 to-transparent opacity-90 blur-xl dark:from-accent/28 dark:via-accent/10"
-            />
-            <div className={logoTileClassName}>
-              <AppLogo size={52} className="rounded-xl" alt="" />
-            </div>
-          </div>
+    <AuthCardShell>
+      {/* Segmented Login / Register Switcher */}
+      <div className="mb-7 grid grid-cols-2 rounded-2xl border border-white/12 bg-black/35 p-1 backdrop-blur-md">
+        <button
+          type="button"
+          onClick={() => setMode("login")}
+          className={[
+            "flex items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-semibold transition-all sm:text-sm",
+            isLogin
+              ? "bg-white text-zinc-950 shadow-md"
+              : "text-white/70 hover:text-white",
+          ].join(" ")}
+        >
+          <LogIn className="size-4" />
+          <span>Sign In</span>
+        </button>
 
-          <div className="flex items-center justify-center gap-1.5 text-accent">
-            <SparklesIcon className="size-3.5" strokeWidth={2} aria-hidden />
-            <span className="text-[11px] font-semibold uppercase tracking-[0.18em]">
-              Secure entry
-            </span>
-          </div>
+        <button
+          type="button"
+          onClick={() => setMode("register")}
+          className={[
+            "flex items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-semibold transition-all sm:text-sm",
+            !isLogin
+              ? "bg-white text-zinc-950 shadow-md"
+              : "text-white/70 hover:text-white",
+          ].join(" ")}
+        >
+          <UserPlus className="size-4" />
+          <span>Register</span>
+        </button>
+      </div>
+
+      {/* Heading & Copy */}
+      <div className="space-y-2 text-center">
+        <div className="mx-auto mb-3 flex size-12 items-center justify-center rounded-2xl border border-white/15 bg-white/10 text-white shadow-inner">
+          {isLogin ? <LogIn className="size-5 text-sky-300" /> : <UserPlus className="size-5 text-rose-300" />}
         </div>
 
-        {
-          <Button
-            fullWidth
-            size="lg"
-            variant="primary"
-            className={continueButtonClassName}
-            onPress={() => {
-              clerk.openSignIn({ fallbackRedirectUrl: AFTER_AUTH, forceRedirectUrl: AFTER_AUTH });
-            }}
-          >
-            <span className="relative z-1 flex items-center justify-center gap-2">
-              Continue
-              <ArrowRightIcon
-                className="size-4 transition-transform group-hover:translate-x-0.5"
-                aria-hidden
-              />
-            </span>
-          </Button>
-        }
+        <h2 className="text-2xl font-bold tracking-tight text-white">
+          {isLogin ? "Welcome back" : "Create your account"}
+        </h2>
+        <p className="text-sm leading-relaxed text-white/70">
+          {isLogin
+            ? "Sign in to pick up your conversations right where you left off."
+            : "Join now to start chatting in real time with instant media sharing."}
+        </p>
+      </div>
 
-        <div className="mt-8 flex items-center justify-center gap-2 border-t border-black/6 pt-6 text-[11px] text-[#8E8E93] dark:border-white/8 dark:text-[#636366]">
-          <ShieldCheckIcon
-            className="size-3.5 shrink-0 text-[#34C759] dark:text-[#30D158]"
-            strokeWidth={2}
-            aria-hidden
-          />
-          <span>Protected session · TLS encryption</span>
-        </div>
-      </AuthCardShell>
-    </section>
+      {/* Primary Action */}
+      <div className="mt-7 space-y-3">
+        <button
+          type="button"
+          onClick={handleContinue}
+          className="group relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-2xl bg-linear-to-r from-rose-500 via-sky-500 to-indigo-500 px-5 py-3.5 text-sm font-semibold text-white shadow-[0_12px_30px_-8px_rgba(56,189,248,0.55)] transition-all hover:scale-[1.01] hover:brightness-110 active:scale-[0.99]"
+        >
+          <span>{isLogin ? "Continue to Sign In" : "Create Free Account"}</span>
+          <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setMode(isLogin ? "register" : "login")}
+          className="w-full rounded-xl border border-white/12 bg-white/5 px-4 py-2.5 text-xs font-medium text-white/80 transition-colors hover:bg-white/10 hover:text-white"
+        >
+          {isLogin ? "New here? Switch to Register" : "Already have an account? Switch to Sign In"}
+        </button>
+      </div>
+
+      {/* Security Footer */}
+      <div className="mt-6 flex items-center justify-center gap-1.5 border-t border-white/10 pt-5 text-[11px] text-white/55">
+        <Lock className="size-3.5 text-emerald-400" />
+        <span>Protected by Clerk Authentication</span>
+      </div>
+    </AuthCardShell>
   );
-}
+};
+
+export default AuthActionPanel;

@@ -3,9 +3,7 @@ import { useAuthStore } from "../../store/useAuthStore";
 import { useChatStore } from "../../store/useChatStore";
 import { APP_NAME, AppLogo } from "../AppLogo";
 import { UserButton } from "@clerk/react";
-
-import { SearchField, Tabs } from "@heroui/react";
-import { MessageSquareIcon, UsersIcon } from "lucide-react";
+import { SearchIcon, XIcon, MessageSquareIcon, UsersIcon } from "lucide-react";
 import { ConversationRow } from "./ConversationRow";
 
 function mapUserForList(user, onlineUsers) {
@@ -27,8 +25,6 @@ function mapUserForList(user, onlineUsers) {
 
 function ChatSidebar() {
   const conversations = useChatStore((state) => state.conversations);
-
-  console.log(conversations);
   const users = useChatStore((state) => state.users);
 
   const searchQuery = useChatStore((state) => state.searchQuery);
@@ -58,99 +54,106 @@ function ChatSidebar() {
     ? allUsers.filter((user) => user.name.toLowerCase().includes(normalizedSearchQuery))
     : allUsers;
 
+  const activeList = sidebarTab === "chats" ? filteredConversations : filteredUsers;
+
   return (
     <aside
-      className={`w-full shrink-0 flex-col overflow-hidden border-r border-border lg:w-72 ${
+      className={`w-full shrink-0 flex-col overflow-hidden border-r border-white/10 bg-[#121626] lg:w-76 ${
         !isLargeScreen && activeConversationId ? "hidden lg:flex" : "flex"
       }`}
     >
-      <div className="shrink-0 border-b border-border px-2 pb-2 pt-2.5 sm:px-3 sm:pt-3">
-        <div className="flex items-center gap-2 px-0.5 sm:gap-2.5 sm:px-1">
-          <AppLogo size={32} className="size-8 shrink-0 rounded-[9px] sm:size-8.5" alt="" />
-          <p className="flex-1 truncate text-lg font-bold tracking-tight sm:text-[22px]">
-            {APP_NAME}
-          </p>
-          <UserButton
-            appearance={{
-              elements: {
-                avatarBox: "size-8",
-              },
-            }}
+      {/* Top Brand Header */}
+      <div className="flex shrink-0 items-center justify-between gap-2.5 px-4 pb-3 pt-4">
+        <div className="flex min-w-0 items-center gap-2.5">
+          <AppLogo size={30} className="size-7.5 shrink-0 rounded-xl ring-1 ring-white/15" alt="" />
+          <p className="truncate text-xl font-bold tracking-tight text-[#a5b4fc]">{APP_NAME}</p>
+        </div>
+
+        <UserButton
+          appearance={{
+            elements: {
+              avatarBox: "size-8 ring-1 ring-white/20",
+            },
+          }}
+        />
+      </div>
+
+      {/* Pill Search Input */}
+      <div className="shrink-0 px-3 pb-3">
+        <div className="relative flex items-center">
+          <SearchIcon className="pointer-events-none absolute left-3.5 size-4 text-white/45" />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search chats..."
+            className="w-full rounded-full border border-white/10 bg-white/6 py-2 pl-9 pr-8 text-sm text-white placeholder:text-white/45 focus:border-[#a5b4fc]/50 focus:bg-white/10 focus:outline-none transition-colors"
           />
+          {searchQuery ? (
+            <button
+              type="button"
+              onClick={() => setSearchQuery("")}
+              aria-label="Clear search"
+              className="absolute right-2.5 rounded-full p-0.5 text-white/50 hover:bg-white/10 hover:text-white"
+            >
+              <XIcon className="size-3.5" />
+            </button>
+          ) : null}
         </div>
       </div>
 
-      <Tabs
-        selectedKey={sidebarTab}
-        onSelectionChange={(key) => setSidebarTab(String(key))}
-        variant="secondary"
-        className="flex flex-1 flex-col overflow-y-auto"
-      >
-        <div className="shrink-0 border-b border-border px-3 pb-2 pt-2">
-          <SearchField
-            fullWidth
-            variant="secondary"
-            className="w-full"
-            value={searchQuery}
-            onChange={setSearchQuery}
+      {/* Segmented Chats / Users Switcher */}
+      <div className="shrink-0 px-3 pb-2">
+        <div className="grid grid-cols-2 gap-1 rounded-xl border border-white/8 bg-white/4 p-1">
+          <button
+            type="button"
+            onClick={() => setSidebarTab("chats")}
+            className={`flex items-center justify-center gap-1.5 rounded-lg py-1.5 text-xs font-semibold transition-all ${
+              sidebarTab === "chats"
+                ? "bg-white/12 text-white shadow-sm"
+                : "text-white/55 hover:text-white/85"
+            }`}
           >
-            <SearchField.Group className="rounded-xl">
-              <SearchField.SearchIcon />
-              <SearchField.Input placeholder="Search" />
-              {searchQuery ? <SearchField.ClearButton /> : null}
-            </SearchField.Group>
-          </SearchField>
+            <MessageSquareIcon className="size-3.5" aria-hidden />
+            Chats
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setSidebarTab("users")}
+            className={`flex items-center justify-center gap-1.5 rounded-lg py-1.5 text-xs font-semibold transition-all ${
+              sidebarTab === "users"
+                ? "bg-white/12 text-white shadow-sm"
+                : "text-white/55 hover:text-white/85"
+            }`}
+          >
+            <UsersIcon className="size-3.5" aria-hidden />
+            People
+          </button>
         </div>
+      </div>
 
-        <Tabs.ListContainer className="shrink-0 border-b border-border px-2 pb-2 pt-1">
-          <Tabs.List className="w-full gap-0.5">
-            <Tabs.Tab id="chats" className="flex-1 justify-center gap-1.5">
-              <MessageSquareIcon className="size-3.5 opacity-80" aria-hidden />
-              Chats
-            </Tabs.Tab>
-            <Tabs.Tab id="users" className="flex-1 justify-center gap-1.5">
-              <UsersIcon className="size-3.5 opacity-80" aria-hidden />
-              Users
-            </Tabs.Tab>
-          </Tabs.List>
-        </Tabs.ListContainer>
-
-        <Tabs.Panel
-          id="chats"
-          className="flex-1 overflow-x-hidden overflow-y-auto outline-none"
-        >
-          {filteredConversations.length === 0 ? (
-            <p className="px-4 py-6 text-center text-sm text-muted">
-              No conversations match your search.
-            </p>
-          ) : (
-            filteredConversations.map((conversation) => (
-              <ConversationRow
-                key={conversation.id}
-                user={conversation}
-                selected={conversation.id === activeConversationId}
-                onSelect={() => setActiveConversationId(conversation.id)}
-              />
-            ))
-          )}
-        </Tabs.Panel>
-
-        <Tabs.Panel id="users" className="flex-1 overflow-x-hidden overflow-y-auto outline-none">
-          {filteredUsers.length === 0 ? (
-            <p className="px-4 py-6 text-center text-sm text-muted">No people match your search.</p>
-          ) : (
-            filteredUsers.map((user) => (
-              <ConversationRow
-                key={user.conversationId}
-                user={user}
-                selected={user.conversationId === activeConversationId}
-                onSelect={() => setActiveConversationId(user.conversationId)}
-              />
-            ))
-          )}
-        </Tabs.Panel>
-      </Tabs>
+      {/* Conversation / User List */}
+      <div className="flex-1 space-y-1 overflow-x-hidden overflow-y-auto px-2 pb-3 pt-1">
+        {activeList.length === 0 ? (
+          <p className="px-4 py-8 text-center text-xs text-white/50">
+            {sidebarTab === "chats"
+              ? "No conversations match your search."
+              : "No people match your search."}
+          </p>
+        ) : (
+          activeList.map((item) => (
+            <ConversationRow
+              key={item.conversationId}
+              user={item}
+              selected={item.conversationId === activeConversationId}
+              onSelect={() => setActiveConversationId(item.conversationId)}
+            />
+          ))
+        )}
+      </div>
     </aside>
   );
 }
+
 export default ChatSidebar;
