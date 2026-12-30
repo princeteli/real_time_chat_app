@@ -14,11 +14,13 @@ export function MessageList() {
       {activeConversation ? (
         <div
           ref={messagesScrollRef}
-          className="flex flex-1 flex-col gap-1 overflow-y-auto overscroll-contain px-2 py-3 sm:px-3 sm:py-4"
+          className="flex flex-1 flex-col gap-2 overflow-y-auto overscroll-contain px-3 py-4 sm:px-6 sm:py-5"
         >
-          <p className="mb-3 text-center text-[11px] font-medium uppercase tracking-wide text-muted">
-            Today
-          </p>
+          <div className="mb-2 flex justify-center">
+            <span className="rounded-full border border-white/12 bg-black/45 px-3 py-1 text-[11px] font-medium tracking-wide text-white/75 backdrop-blur-md">
+              Today
+            </span>
+          </div>
           {activeConversation.messages.map((message) => (
             <MessageBubble key={message.id} message={message} />
           ))}

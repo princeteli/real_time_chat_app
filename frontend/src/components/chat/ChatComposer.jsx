@@ -1,5 +1,4 @@
-import { Button, TextArea } from "@heroui/react";
-import { ImageIcon, LoaderIcon, SendHorizontalIcon } from "lucide-react";
+import { ImageIcon, LoaderIcon } from "lucide-react";
 import { useRef } from "react";
 import useKeyboardSound from "../../hooks/useKeyboardSound";
 import { useChatStore } from "../../store/useChatStore";
@@ -44,18 +43,19 @@ export function ChatComposer() {
   };
 
   return (
-    <footer className="shrink-0 border-t border-border px-1.5 pb-2 pt-2 sm:px-2">
+    <footer className="shrink-0 px-3 pb-3 pt-1 sm:px-5 sm:pb-4">
       {isSendingMedia ? (
-        <div className="mx-auto mb-2 flex max-w-full items-center gap-2 rounded-xl border border-border bg-surface px-3 py-2 text-sm text-muted">
+        <div className="mx-auto mb-2 flex max-w-full items-center gap-2 rounded-full border border-white/12 bg-[#0b0e18]/90 px-4 py-2 text-xs text-white/80 backdrop-blur-xl">
           <LoaderIcon
-            className="size-4 shrink-0 animate-spin text-accent"
+            className="size-3.5 shrink-0 animate-spin text-[#a5b4fc]"
             strokeWidth={2}
             aria-hidden
           />
           <span className="truncate">Uploading media...</span>
         </div>
       ) : null}
-      <div className="mx-auto flex w-full max-w-full items-end gap-1.5 px-0.5 sm:gap-2 sm:px-1">
+
+      <div className="mx-auto flex w-full items-center gap-2 rounded-full border border-white/12 bg-[#0b0e18]/88 px-2 py-1.5 backdrop-blur-xl shadow-2xl">
         <input
           ref={mediaInputRef}
           type="file"
@@ -66,19 +66,18 @@ export function ChatComposer() {
           aria-hidden
           onChange={handleMediaPick}
         />
-        <Button
-          variant="ghost"
-          isIconOnly
-          isDisabled={isSendingMedia}
-          className="size-9 shrink-0 touch-manipulation self-end text-accent"
-          onPress={() => mediaInputRef.current?.click()}
+
+        <button
+          type="button"
+          disabled={isSendingMedia}
+          onClick={() => mediaInputRef.current?.click()}
+          aria-label="Attach image or video"
+          className="flex size-9 shrink-0 items-center justify-center rounded-full text-white/70 transition-colors hover:bg-white/10 hover:text-white disabled:opacity-40"
         >
-          <ImageIcon className="size-5 sm:size-6" strokeWidth={2} />
-        </Button>
-        <TextArea
-          fullWidth
-          variant="secondary"
-          placeholder="iMessage"
+          <ImageIcon className="size-5" strokeWidth={1.9} />
+        </button>
+
+        <textarea
           rows={1}
           value={composerText}
           onChange={handleComposerTextChange}
@@ -88,12 +87,18 @@ export function ChatComposer() {
               handleSend();
             }
           }}
-          className="flex-1 rounded-full"
+          placeholder="Message likho..."
+          className="max-h-28 flex-1 resize-none bg-transparent py-1.5 text-sm text-white placeholder:text-white/45 focus:outline-none"
         />
 
-        <Button variant="primary" isIconOnly isDisabled={!composerText.trim()} onPress={handleSend}>
-          <SendHorizontalIcon className="size-5" />
-        </Button>
+        <button
+          type="button"
+          disabled={!composerText.trim()}
+          onClick={handleSend}
+          className="shrink-0 rounded-full bg-[#a5b4fc] px-5 py-2 text-xs font-semibold text-slate-950 shadow-sm transition-all hover:brightness-105 active:scale-95 disabled:cursor-not-allowed disabled:opacity-45 sm:text-sm"
+        >
+          Send
+        </button>
       </div>
     </footer>
   );
